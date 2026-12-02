@@ -69,7 +69,7 @@ const Privacy = () => {
                   personal information described on this page.
                 </p>
                 <p>
-                  Registered office: #2005 - 10th Avenue SW, Calgary, Alberta, Canada.<br />
+                  Registered office: 2005 10 Ave SW, Calgary, AB T3C 0K4, Canada.<br />
                   Contact: <a href="mailto:hello@nullpunkt.ca" className="text-lime hover:underline">hello@nullpunkt.ca</a>.
                 </p>
                 <p className="text-xs">
@@ -348,7 +348,7 @@ const Privacy = () => {
                   <br />
                   NullPunkt Solar Inc.
                   <br />
-                  #2005 - 10th Avenue SW, Calgary, Alberta, Canada
+                  2005 10 Ave SW, Calgary, AB T3C 0K4, Canada
                 </p>
                 <p className="mt-8">
                   <Link to="/" className="btn-ghost">← Back to home</Link>

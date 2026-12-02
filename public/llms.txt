@@ -6,15 +6,18 @@
 
 - Legal name: NullPunkt Solar Inc.
 - Website: https://nullpunkt.ca
-- Office: #2005 - 10th Avenue SW, Calgary, Alberta, Canada
+- Office: 2005 10 Ave SW, Calgary, AB T3C 0K4, Canada
+- Hours: Monday to Sunday, 07:00-19:30
+- Google Maps: https://www.google.com/maps/place/?q=place_id:ChIJMZB2vbdvcVMRxZflL6JiURs
 - Phone: (403) 819-7834
 - Email: hello@nullpunkt.ca
 - Service area: Calgary and Southern Alberta
 - Status: Officially launched October 22, 2026 and accepting project enquiries. Launch does not establish completed Canadian installations.
-- Founder: Tim Brunkel, principal directing mind and sole Director of NullPunkt Solar Inc.
-- Ownership: wholly-owned Canadian subsidiary of SMB Solartechnik GmbH, a German company installing integrated systems since 2024.
+- Founder and Director: Tim Brunkel
+- Ownership: wholly-owned Canadian subsidiary of SMB Solartechnik GmbH, a German company installing integrated PV, battery and HEMS systems in Germany since 2024, with over CAD 2.5 million in annual sales.
+- Delivery: engineering, procurement and project management sit with NullPunkt; installation is delivered with vetted, licensed partner crews.
 - Electrical work: Alberta-licensed master electrician partners; the responsible partner and scope are confirmed in each proposal.
-- No heat-pump installation services.
+- Heat pumps: we do not install heat pumps, but we integrate an existing heat pump into the energy management.
 
 ## Services and pricing
 

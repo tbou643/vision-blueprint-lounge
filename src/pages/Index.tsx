@@ -15,80 +15,7 @@ import Contact from "@/components/Contact";
 import SiteFooter from "@/components/SiteFooter";
 import SEO from "@/components/SEO";
 import guidePdf from "@/assets/calgary-solar-guide-2026.pdf.asset.json";
-
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://nullpunkt.ca/#organization",
-  name: "NullPunkt Solar Inc.",
-  url: "https://nullpunkt.ca",
-  email: "hello@nullpunkt.ca",
-  telephone: "+1-403-819-7834",
-  priceRange: "$$",
-  slogan: "German Precision - Zero Emissions",
-  image: "https://nullpunkt.ca/email/nullpunkt-signature-logo.png",
-  logo: "https://nullpunkt.ca/email/nullpunkt-signature-logo.png",
-  knowsLanguage: ["en", "de"],
-  sameAs: ["https://smb-solartechnik.de"],
-  description:
-    "Integrated PV, battery and HEMS systems for Calgary and Southern Alberta. Canadian subsidiary of SMB Solartechnik GmbH.",
-  parentOrganization: {
-    "@type": "Organization",
-    name: "SMB Solartechnik GmbH",
-    url: "https://smb-solartechnik.de",
-  },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "#2005 - 10th Avenue SW",
-    addressLocality: "Calgary",
-    addressRegion: "AB",
-    addressCountry: "CA",
-  },
-  geo: { "@type": "GeoCoordinates", latitude: 51.0396, longitude: -114.1006 },
-  areaServed: [
-    { "@type": "City", name: "Calgary" },
-    { "@type": "AdministrativeArea", name: "Southern Alberta" },
-    { "@type": "State", name: "Alberta" },
-  ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Solar services in Calgary",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Residential integrated solar systems (PV, battery, HEMS)",
-          areaServed: "Calgary, Alberta",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Commercial and agricultural solar",
-          areaServed: "Southern Alberta",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Developer partnerships and new-build solar",
-          areaServed: "Calgary, Alberta",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Service, maintenance and system monitoring",
-          areaServed: "Calgary, Alberta",
-        },
-      },
-    ],
-  },
-};
+import { localBusinessSchema } from "@/lib/schema";
 
 const guideSchema = {
   "@context": "https://schema.org",
@@ -131,7 +58,7 @@ const Index = () => {
         title="Solar Panel Installation Calgary - Free Consultation | NullPunkt Solar"
         description="Calgary rooftop solar with optional battery storage and German engineering. Request a free roof and electricity-use assessment and an individual project quote."
         path="/"
-        jsonLd={[localBusiness, guideSchema, faqSchema]}
+        jsonLd={[localBusinessSchema, guideSchema, faqSchema]}
       />
       <Navigation />
       <Hero />

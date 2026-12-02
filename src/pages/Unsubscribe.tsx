@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import SEO from "@/components/SEO";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
 const ANON = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
@@ -46,6 +47,7 @@ const Unsubscribe = () => {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-6">
+      <SEO title="Email preferences - NullPunkt Solar" description="Manage NullPunkt Solar email preferences." path="/unsubscribe" noindex />
       <Card className="w-full max-w-md">
         <CardContent className="p-8 text-center space-y-4">
           <h1 className="text-2xl font-light">Email preferences</h1>

@@ -25,9 +25,8 @@ const About = () => {
                 >
                   SMB Solartechnik GmbH
                 </a>{" "}
-                - a German solar company specialising in integrated PV, battery and HEMS systems,
-                with several hundred residential, commercial and agricultural installations
-                completed. Calgary inherits the same engineering team, supplier network and quality
+                - a German solar company installing integrated PV, battery and HEMS systems in
+                Germany since 2024, for residential, commercial and agricultural sites. Calgary inherits the same engineering team, supplier network and quality
                 standards through a continuous transatlantic knowledge-exchange programme.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -64,7 +63,7 @@ const About = () => {
                   },
                   {
                     title: "Zero handoffs",
-                    body: "One team designs the PV, sizes the battery, configures the HEMS and commissions the lot. No subcontractor chains.",
+                    body: "One point of contact from first site visit to commissioning. Installation is delivered by vetted, licensed partner crews.",
                   },
                   {
                     title: "Zero surprises",
@@ -103,20 +102,18 @@ const About = () => {
               <p className="text-minimal text-lime">Meet the founder</p>
             </div>
             <h3 className="text-3xl md:text-4xl font-light text-architectural mb-6">
-              Tim Brunkel - recognised PV authority in Germany, now building in Calgary.
+              Tim Brunkel - founder of SMB Solartechnik, now building in Calgary.
             </h3>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Tim founded SMB Solartechnik in Germany in 2024 and scaled the parent company past{" "}
-              <span className="text-foreground font-medium">CAD 1.2M in annual sales</span>,
-              personally overseeing several hundred integrated PV installations across residential,
-              commercial and agricultural sites. Within Germany's hyper-competitive solar market he's
-              regarded as a go-to authority on fully integrated PV + battery + HEMS design. Before
+              Tim founded SMB Solartechnik in Germany in 2024 and grew the parent company to{" "}
+              <span className="text-foreground font-medium">over CAD 2.5 million in annual sales</span>,
+              installing integrated PV, battery and HEMS systems in Germany since 2024. Before
               solar he spent 13+ years leading IT innovation and product programs in senior roles
               at a major German industrial group.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              He leads NullPunkt Solar Inc. in Calgary as principal directing mind, with
-              significant committed capital and a hand on every early Alberta project. If you
+              He leads NullPunkt Solar Inc. in Calgary in person and is involved in every early
+              Alberta project. If you
               book a site visit in our first year, the engineer at your kitchen table is the
               founder.
             </p>
@@ -126,7 +123,7 @@ const About = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border mt-20 rounded-xl overflow-hidden">
             {[
               ["Parent company", "SMB Solartechnik"],
-              ["Integrated installs", "Hundreds, DE"],
+              ["In Germany since", "2024"],
               ["Calgary status", "Now open"],
               ["Calgary sunshine", "2,396 hrs/yr"],
             ].map(([k, v]) => (

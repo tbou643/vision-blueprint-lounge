@@ -8,14 +8,14 @@ const LAYERS = [
   {
     tag: "Layer 02 · Control",
     title: "Intelligent energy management",
-    body: "HEMS controller built on OpenEMS - open-source, vendor-neutral. Coordinates PV, battery, heat pump, EV charger and grid in real time, optimising for self-consumption or peak-tariff avoidance.",
-    items: ["OpenEMS controller", "Self-consumption optimisation", "Peak-shaving logic", "Heat-pump & EV orchestration"],
+    body: "HEMS controller built on OpenEMS - open-source, vendor-neutral. Coordinates PV, battery, EV charger, an existing heat pump and the grid in real time, optimising for self-consumption or peak-tariff avoidance.",
+    items: ["OpenEMS controller", "Self-consumption optimisation", "Peak-shaving logic", "EV and existing heat-pump integration"],
   },
   {
     tag: "Layer 01 · Hardware",
     title: "Climate-engineered hardware",
     body: "Tier-1 PV modules with IEC 61215 Class 3+ hail rating, NA-certified inverters and UL 9540 LFP battery storage. Specified by our engineers, not pushed by a single supplier.",
-    items: ["Tier-1 PV · IEC 61215 Class 3+", "NA-certified inverter", "UL 9540 LFP storage", "EV charger & heat-pump readiness"],
+    items: ["Tier-1 PV · IEC 61215 Class 3+", "NA-certified inverter", "UL 9540 LFP storage", "EV-charger ready, integrates existing heat pumps"],
   },
 ];
 

@@ -27,8 +27,8 @@ const ProposalDeliverables = () => {
                 fixed-price, comparable line-by-line against any other quote on the table.
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed mb-10">
-                The same proposal template our German parent has issued across hundreds of integrated
-                installations - recalibrated for Alberta tariffs, weather and incentives.
+                The same proposal template our German parent has used for integrated installations in
+                Germany since 2024 - recalibrated for Alberta tariffs, weather and incentives.
               </p>
               <div className="flex flex-wrap gap-3">
                 {["Free", "Fixed-price", "Document-backed", "No pressure"].map((b) => (
@@ -90,7 +90,7 @@ const ProposalDeliverables = () => {
                         <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">
                           Pages
                         </p>
-                        <p className="text-lg font-light">18–24</p>
+                        <p className="text-lg font-light">18-24</p>
                       </div>
                       <div>
                         <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">

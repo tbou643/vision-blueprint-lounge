@@ -16,7 +16,7 @@ const Services = () => {
         "Tier-1 PV sized to your annual consumption, up to 15 kWp, with Hail Class HW5 modules",
         "Optional battery storage, selected for the site and required certifications",
         "Intelligent HEMS - OpenEMS-based, no vendor lock-in",
-        "Optional EV and energy-management integration; no heat-pump installation",
+        "Optional EV integration; we do not install heat pumps, but we integrate an existing heat pump into the energy management",
       ],
       price: "Individual project quote",
       priceNote: "All-in: hardware, install, permits, ENMAX/EPCOR interconnection, HEMS commissioning",

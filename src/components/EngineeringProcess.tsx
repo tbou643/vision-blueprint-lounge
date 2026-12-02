@@ -54,7 +54,7 @@ const EngineeringProcess = () => {
             <div className="lg:col-span-7 lg:pt-6">
               <p className="text-lg text-muted-foreground leading-relaxed">
                 Every NullPunkt project moves through the same six-stage engineering pipeline our German parent
-                has refined across hundreds of integrated installations. No anonymous subcontractor chains.
+                has used for integrated PV, battery and HEMS installations in Germany since 2024.
                 A documented deliverable at every stage.
               </p>
             </div>
@@ -81,7 +81,7 @@ const EngineeringProcess = () => {
           </div>
 
           <p className="mt-10 text-xs text-muted-foreground text-center">
-            Indicative timeline · 8–12 weeks from signed proposal to commissioned system, depending on utility interconnection queue.
+            Indicative timeline · 8-12 weeks from signed proposal to commissioned system, depending on utility interconnection queue.
           </p>
         </div>
       </div>

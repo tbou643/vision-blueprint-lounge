@@ -5,7 +5,7 @@ const Services = () => {
       title: "Residential Integrated Systems",
       tag: "B2C",
       description:
-        "Rooftop solar sized to your home's annual electricity use, with optional battery storage and intelligent energy management. Roof suitability, electrical requirements and equipment are assessed before quoting. We do not install heat pumps.",
+        "Rooftop solar sized to your home's annual electricity use, with optional battery storage and intelligent energy management. Roof suitability, electrical requirements and equipment are assessed before quoting. We do not install heat pumps, but we integrate an existing heat pump into the energy management.",
     },
     {
       number: "02",
@@ -46,8 +46,7 @@ const Services = () => {
           <p className="text-sm text-muted-foreground max-w-2xl mt-10">
             Every installation is delivered with an Alberta-licensed master electrician partner and
             engineered using the experience of our German parent installing integrated systems since 2024.
-            We only work with fully licensed, high-qualification trades -
-            no anonymous subcontractor chains.
+            We only work with fully licensed, high-qualification trades.
           </p>
 
 

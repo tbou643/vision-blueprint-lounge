@@ -13,6 +13,11 @@ import { Upload, Check, Lock, ArrowLeft, Plus, Trash2, Save, Image } from "lucid
 import { Link } from "react-router-dom";
 import WaitlistAdmin from "@/components/admin/WaitlistAdmin";
 import AnalyticsAdmin from "@/components/admin/AnalyticsAdmin";
+import SEO from "@/components/SEO";
+
+const AdminSEO = () => (
+  <SEO title="Admin - NullPunkt Solar" description="Internal admin area." path="/admin" noindex />
+);
 
 interface Project {
   id: string;
@@ -285,6 +290,7 @@ const Admin = () => {
   if (checkingSession) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-6">
+        <AdminSEO />
         <p className="text-muted-foreground">Lade…</p>
       </div>
     );
@@ -293,6 +299,7 @@ const Admin = () => {
   if (!isAuthenticated || !isAdmin) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-6">
+        <AdminSEO />
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <Lock className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
@@ -328,6 +335,7 @@ const Admin = () => {
 
   return (
     <div className="min-h-screen bg-background p-6">
+      <AdminSEO />
       <div className="max-w-5xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>

@@ -39,9 +39,9 @@ const Contact = () => {
                   <address className="text-xl not-italic leading-relaxed">
                     NullPunkt Solar Inc.
                     <br />
-                    #2005 - 10th Avenue SW
+                    2005 10 Ave SW
                     <br />
-                    Calgary, Alberta - Canada
+                    Calgary, AB T3C 0K4 - Canada
                   </address>
                 </div>
               </div>

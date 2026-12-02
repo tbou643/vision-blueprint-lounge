@@ -58,8 +58,8 @@ const Work = () => {
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mb-10">
               We're new to Alberta - not new to the work. NullPunkt Solar is the Canadian subsidiary
-              of SMB Solartechnik GmbH, a profitable German solar company with hundreds of completed
-              integrated installations. Let's plan your Alberta solar project.
+              of SMB Solartechnik GmbH, a profitable German solar company installing integrated PV,
+              battery and HEMS systems in Germany since 2024. Let's plan your Alberta solar project.
             </p>
             <Link to="/contact" className="btn-lime">Reserve your free site visit →</Link>
           </div>
@@ -91,7 +91,7 @@ const Work = () => {
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-px bg-border rounded-2xl overflow-hidden">
             {[
-              ["Integrated installs by parent (Germany)", "Hundreds"],
+              ["Parent company installing since", "2024"],
               ["Calgary operations", "Now open"],
             ].map(([k, v]) => (
               <div key={k} className="bg-card p-10 text-center">

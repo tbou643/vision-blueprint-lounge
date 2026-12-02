@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
+import { GOOGLE_MAPS_URL } from "@/lib/schema";
 
 const SiteFooter = () => {
   const year = new Date().getFullYear();
@@ -80,14 +81,14 @@ const SiteFooter = () => {
                 </li>
                 <li>
                   <a
-                    href="https://maps.google.com/?q=2005+10th+Avenue+SW+Calgary+Alberta"
+                    href={GOOGLE_MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground hover:text-foreground transition-colors leading-relaxed block"
                   >
-                    #2005 - 10th Avenue SW
+                    2005 10 Ave SW
                     <br />
-                    Calgary, Alberta - Canada
+                    Calgary, AB T3C 0K4 - Canada
                   </a>
                 </li>
               </ul>
