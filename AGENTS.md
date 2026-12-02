@@ -12,3 +12,5 @@
 - The browser hydrates only when #root's data-prerendered-path matches the URL, otherwise renders fresh; App.tsx exports AppProviders/AppRoutes so browser and prerender render the same tree.
 - Code that runs during render must not touch window, localStorage or the database client (stubbed during prerender); browser-only work belongs in effects.
 - Business structured data lives once in src/lib/schema.ts and is reused by every page; index.html keeps a verbatim copy that a test compares, so the listing never drifts.
+- Writes to portfolio projects and the project-images bucket are admin-only (has_role admin); public visitors only read, so anonymous callers cannot alter site content.
+- Edge functions that spend money (paid AI calls) require a signed-in admin checked in code; nothing public may trigger paid calls.

@@ -1,19 +1,54 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { z } from "npm:zod@3.23.8";
 
-interface Payload {
-  monthlyBill: number;
-  propertyType: string;
-  roofOrientation: string;
-  roofSize: number;
-  hasEV: boolean;
-  hasBattery: boolean;
-  postalCode?: string;
-  useSolarClub?: boolean;
-  useCEIP?: boolean;
-}
+// Legacy internal analysis: calls a paid AI model, so only the signed-in admin may use it.
+// The public calculator and MCP tools use the sizing-only projection instead.
+const PayloadSchema = z.object({
+  monthlyBill: z.number().finite().min(0).max(100000),
+  propertyType: z.string().trim().min(1).max(60),
+  roofOrientation: z.string().trim().min(1).max(30),
+  roofSize: z.number().finite().min(0).max(100000),
+  hasEV: z.boolean(),
+  hasBattery: z.boolean(),
+  postalCode: z.string().trim().max(10).optional(),
+  useSolarClub: z.boolean().optional(),
+  useCEIP: z.boolean().optional(),
+});
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
+
+  const authHeader = req.headers.get("Authorization") ?? "";
+  if (!authHeader.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401);
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+  const authClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
+    global: { headers: { Authorization: authHeader } },
+  });
+  const { data: claimsData, error: claimsError } = await authClient.auth.getClaims(
+    authHeader.replace("Bearer ", ""),
+  );
+  const userId = claimsData?.claims?.sub;
+  if (claimsError || !userId) return json({ error: "unauthorized" }, 401);
+
+  const serviceClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const { data: isAdmin, error: roleError } = await serviceClient.rpc("has_role", {
+    _user_id: userId,
+    _role: "admin",
+  });
+  if (roleError || !isAdmin) return json({ error: "forbidden" }, 403);
+
+  const raw = await req.json().catch(() => null);
+  const parsed = PayloadSchema.safeParse(raw);
+  if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
 
   try {
     const key = Deno.env.get("LOVABLE_API_KEY");
@@ -24,7 +59,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const body = (await req.json()) as Payload;
+    const body = parsed.data;
 
     // ───────────────────────── Engineering baseline ─────────────────────────
     // Calgary irradiance: ~1,292 kWh/kWp/year (one of the best in Canada)
@@ -185,8 +220,8 @@ TASK: Return ONLY valid JSON (no markdown) matching this exact shape:
       });
     }
 
-    const json = await aiRes.json();
-    const content = json.choices?.[0]?.message?.content ?? "{}";
+    const aiJson = await aiRes.json();
+    const content = aiJson.choices?.[0]?.message?.content ?? "{}";
     let analysis: unknown;
     try {
       analysis = JSON.parse(content);
@@ -199,9 +234,6 @@ TASK: Return ONLY valid JSON (no markdown) matching this exact shape:
     });
   } catch (err) {
     console.error(err);
-    return new Response(JSON.stringify({ error: (err as Error).message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return json({ error: "analysis failed" }, 500);
   }
 });
