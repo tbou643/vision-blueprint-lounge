@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import WaitlistForm from "./WaitlistForm";
 
-const Contact = () => {
+// The /contact page has no other headline, so it renders this one as its <h1>; same look.
+const Contact = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => {
+  const Heading = headingLevel;
   return (
     <section id="contact" className="relative py-32 bg-card border-t border-border">
       <div className="container mx-auto px-6">
@@ -11,11 +13,11 @@ const Contact = () => {
             {/* Left: pitch */}
             <div>
               <p className="text-minimal text-lime mb-4">Get in touch</p>
-              <h2 className="text-4xl md:text-6xl font-light text-architectural mb-8">
+              <Heading className="text-4xl md:text-6xl font-light text-architectural mb-8">
                 Is solar right for
                 <br />
                 <span className="lime-underline">your Calgary home?</span>
-              </h2>
+              </Heading>
               <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-lg">
                 Free, no-obligation consultation. We measure your roof, model your
                 consumption, and give you a fixed-price proposal you can actually compare.

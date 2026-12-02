@@ -19,7 +19,8 @@ const SEO = ({ title, description, path, jsonLd, noindex = false }: Props) => {
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-      <link rel="canonical" href={url} />
+      {/* Pages that ask not to be indexed point nowhere, so no canonical. */}
+      {!noindex && <link rel="canonical" href={url} />}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />

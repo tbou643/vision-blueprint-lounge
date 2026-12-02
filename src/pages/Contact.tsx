@@ -15,7 +15,7 @@ const ContactPage = () => {
       />
       <Navigation />
       <div className="pt-24">
-        <Contact />
+        <Contact headingLevel="h1" />
       </div>
       <SiteFooter />
     </div>
