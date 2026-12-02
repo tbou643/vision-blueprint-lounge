@@ -25,9 +25,9 @@ function generateToken(): string {
     .join('')
 }
 
-// Auth note: this function uses verify_jwt = true in config.toml, so Supabase's
-// gateway validates the caller's JWT (anon or service_role) before the request
-// reaches this code. No in-function auth check is needed.
+// Auth note: the gateway's verify_jwt check also accepts the public anon key,
+// so this function additionally requires the service role key in code. Only
+// trusted server-side callers (e.g. join-waitlist) can enqueue emails.
 
 Deno.serve(async (req) => {
   // Handle CORS preflight
@@ -47,6 +47,26 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       }
     )
+  }
+
+  // The gateway may swap a secret key in the Authorization header for a
+  // short-lived JWT, so the apikey header is checked as well.
+  const trustedKeys = new Set<string>([supabaseServiceKey])
+  try {
+    const secretKeys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}')
+    for (const v of Object.values(secretKeys ?? {})) {
+      if (typeof v === 'string' && v) trustedKeys.add(v)
+    }
+  } catch {
+    // ignore malformed key list; the service role key still applies
+  }
+  const bearer = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim()
+  const apikey = (req.headers.get('apikey') ?? '').trim()
+  if (!trustedKeys.has(bearer) && !trustedKeys.has(apikey)) {
+    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+      status: 401,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
   }
 
   // Parse request body
@@ -130,7 +150,6 @@ Deno.serve(async (req) => {
   if (suppressionError) {
     console.error('Suppression check failed — refusing to send', {
       error: suppressionError,
-      effectiveRecipient,
     })
     return new Response(
       JSON.stringify({ error: 'Failed to verify suppression status' }),
@@ -150,7 +169,7 @@ Deno.serve(async (req) => {
       status: 'suppressed',
     })
 
-    console.log('Email suppressed', { effectiveRecipient, templateName })
+    console.log('Email suppressed', { templateName })
     return new Response(
       JSON.stringify({ success: false, reason: 'email_suppressed' }),
       {
@@ -174,7 +193,6 @@ Deno.serve(async (req) => {
   if (tokenLookupError) {
     console.error('Token lookup failed', {
       error: tokenLookupError,
-      email: normalizedEmail,
     })
     await supabase.from('email_send_log').insert({
       message_id: messageId,
@@ -236,7 +254,6 @@ Deno.serve(async (req) => {
     if (reReadError || !storedToken) {
       console.error('Failed to read back unsubscribe token after upsert', {
         error: reReadError,
-        email: normalizedEmail,
       })
       await supabase.from('email_send_log').insert({
         message_id: messageId,
@@ -257,9 +274,7 @@ Deno.serve(async (req) => {
   } else {
     // Token exists but is already used — email should have been caught by suppression check above.
     // This is a safety fallback; log and skip sending.
-    console.warn('Unsubscribe token already used but email not suppressed', {
-      email: normalizedEmail,
-    })
+    console.warn('Unsubscribe token already used but email not suppressed')
     await supabase.from('email_send_log').insert({
       message_id: messageId,
       template_name: templateName,
@@ -325,7 +340,6 @@ Deno.serve(async (req) => {
     console.error('Failed to enqueue email', {
       error: enqueueError,
       templateName,
-      effectiveRecipient,
     })
 
     await supabase.from('email_send_log').insert({
@@ -342,7 +356,7 @@ Deno.serve(async (req) => {
     })
   }
 
-  console.log('Transactional email enqueued', { templateName, effectiveRecipient })
+  console.log('Transactional email enqueued', { templateName })
 
   return new Response(
     JSON.stringify({ success: true, queued: true }),

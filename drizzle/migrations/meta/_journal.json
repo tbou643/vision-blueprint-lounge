@@ -8,6 +8,13 @@
       "when": 1796183817935,
       "tag": "0000_restrict_projects_and_images_to_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796222607693,
+      "tag": "0001_tighten_public_inserts_and_function_paths",
+      "breakpoints": true
     }
   ]
 }

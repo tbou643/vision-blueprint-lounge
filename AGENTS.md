@@ -14,3 +14,7 @@
 - Business structured data lives once in src/lib/schema.ts and is reused by every page; index.html keeps a verbatim copy that a test compares, so the listing never drifts.
 - Writes to portfolio projects and the project-images bucket are admin-only (has_role admin); public visitors only read, so anonymous callers cannot alter site content.
 - Edge functions that spend money (paid AI calls) require a signed-in admin checked in code; nothing public may trigger paid calls.
+- Site-visit requests are written only by the join-waitlist function (validated, service role); visitors have no direct insert on waitlist_signups.
+- send-transactional-email accepts only callers presenting the service role or a secret key (Authorization or apikey header), because the gateway's JWT check also lets the public key through.
+- Every admin CSV export goes through src/lib/csv.ts, which neutralizes spreadsheet formula prefixes in visitor-supplied values.
+- Edge function logs never contain recipient email addresses or unsubscribe tokens.

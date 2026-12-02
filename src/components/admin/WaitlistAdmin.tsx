@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { RefreshCw, Mail, Download, Trash2 } from "lucide-react";
+import { toCsv } from "@/lib/csv";
 
 interface Signup {
   id: string;
@@ -54,16 +55,7 @@ const WaitlistAdmin = () => {
       "source",
       "notes",
     ];
-    const rows = signups.map((s) =>
-      headers
-        .map((h) => {
-          const v = (s as any)[h] ?? "";
-          const str = String(v).replace(/"/g, '""');
-          return `"${str}"`;
-        })
-        .join(","),
-    );
-    const csv = [headers.join(","), ...rows].join("\n");
+    const csv = toCsv(headers, signups as unknown as Record<string, unknown>[]);
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

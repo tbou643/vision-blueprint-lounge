@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { setExcludeMe, isExcluded, getVisitorId } from "@/lib/analytics";
 import { supabase } from "@/integrations/supabase/client";
+import { toCsv } from "@/lib/csv";
 
 type Delta = number;
 interface AnalyticsData {
@@ -83,12 +84,7 @@ function fmtTime(iso: string) { return new Date(iso).toLocaleString(); }
 function csvExport(filename: string, rows: Record<string, unknown>[]) {
   if (!rows.length) return;
   const headers = Object.keys(rows[0]);
-  const esc = (v: unknown) => {
-    if (v == null) return "";
-    const s = String(v).replace(/"/g, '""');
-    return /[",\n]/.test(s) ? `"${s}"` : s;
-  };
-  const csv = [headers.join(","), ...rows.map((r) => headers.map((h) => esc(r[h])).join(","))].join("\n");
+  const csv = toCsv(headers, rows);
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
