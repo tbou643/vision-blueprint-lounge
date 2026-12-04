@@ -83,3 +83,34 @@ export const localBusinessSchema = {
     })),
   },
 };
+
+type ArticleInput = {
+  id: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  updated?: string;
+  image: string;
+};
+
+/** Article structured data for a blog post, published by the business entity above. */
+export function buildArticleSchema(post: ArticleInput) {
+  const organization = {
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: localBusinessSchema.name,
+  };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: new URL(post.image, SITE_URL).href,
+    author: organization,
+    publisher: organization,
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    inLanguage: "en-CA",
+    mainEntityOfPage: `${SITE_URL}/blog/${post.id}`,
+  };
+}

@@ -2,13 +2,45 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-header.png";
 import heroVideo from "@/assets/hero-loop.mp4.asset.json";
+import heroWebp768 from "@/assets/hero-header-768.webp.asset.json";
+import heroWebp1280 from "@/assets/hero-header-1280.webp.asset.json";
+import heroWebp1920 from "@/assets/hero-header-1920.webp.asset.json";
+import { Helmet } from "react-helmet-async";
+import { shouldLoadHeroVideo } from "@/lib/hero-video";
 import Logo from "./Logo";
+
+// WebP renditions of hero-header.png; the PNG stays as the fallback for browsers without WebP.
+const HERO_SRCSET = `${heroWebp768.url} 768w, ${heroWebp1280.url} 1280w, ${heroWebp1920.url} 1920w`;
+// The still covers the full viewport height, so on tall screens its rendered width is about
+// 1.8x the viewport height rather than the viewport width.
+const HERO_SIZES = "(max-aspect-ratio: 16/9) 180vh, 100vw";
 
 const Hero = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoReady, setVideoReady] = useState(false);
+  // The film is not part of the first render: it is mounted only after the page has finished
+  // loading, and never for visitors with Save-Data or reduced motion.
+  const [loadVideo, setLoadVideo] = useState(false);
 
   useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const allowed = shouldLoadHeroVideo({
+      saveData: connection?.saveData === true,
+      reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
+    if (!allowed) return;
+
+    const start = () => setLoadVideo(true);
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
+
+  useEffect(() => {
+    if (!loadVideo) return;
     const v = videoRef.current;
     if (!v) return;
 
@@ -36,38 +68,51 @@ const Hero = () => {
       document.removeEventListener("visibilitychange", tryPlay);
       document.removeEventListener("touchstart", tryPlay);
     };
-  }, []);
+  }, [loadVideo]);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Preload the LCP still in the home page head */}
+      <Helmet>
+        <link
+          rel="preload"
+          as="image"
+          type="image/webp"
+          {...({ imagesrcset: HERO_SRCSET, imagesizes: HERO_SIZES, fetchpriority: "high" } as Record<string, string>)}
+        />
+      </Helmet>
       {/* Background - LCP image, eager + high priority */}
-      <img
-        src={heroImage}
-        alt=""
-        aria-hidden="true"
-        width={1920}
-        height={1080}
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+      <picture>
+        <source type="image/webp" srcSet={HERO_SRCSET} sizes={HERO_SIZES} />
+        <img
+          src={heroImage}
+          alt=""
+          aria-hidden="true"
+          width={1920}
+          height={1071}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </picture>
       {/* Ambient brand film, muted + looping, layered subtly over the still */}
-      <video
-        ref={videoRef}
-        src={heroVideo.url}
-        aria-hidden="true"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster={heroImage}
-        onLoadedData={() => setVideoReady(true)}
-        onCanPlay={() => setVideoReady(true)}
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms] ${
-          videoReady ? "opacity-85" : "opacity-0"
-        }`}
-      />
+      {loadVideo && (
+        <video
+          ref={videoRef}
+          src={heroVideo.url}
+          aria-hidden="true"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onLoadedData={() => setVideoReady(true)}
+          onCanPlay={() => setVideoReady(true)}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms] ${
+            videoReady ? "opacity-85" : "opacity-0"
+          }`}
+        />
+      )}
       <div className="absolute inset-0 hero-overlay" />
       <div className="absolute inset-x-0 top-0 h-[60vh] glow-radial pointer-events-none" />
 

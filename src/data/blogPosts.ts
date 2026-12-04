@@ -7,6 +7,8 @@ export interface BlogPost {
   content: string;
   author: string;
   date: string;
+  /** Optional YYYY-MM-DD date of the last substantial revision; defaults to date. */
+  updated?: string;
   readTime: string;
   category: string;
   image: string;

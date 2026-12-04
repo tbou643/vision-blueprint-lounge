@@ -18,3 +18,8 @@
 - send-transactional-email accepts only callers presenting the service role or a secret key (Authorization or apikey header), because the gateway's JWT check also lets the public key through.
 - Every admin CSV export goes through src/lib/csv.ts, which neutralizes spreadsheet formula prefixes in visitor-supplied values.
 - Edge function logs never contain recipient email addresses or unsubscribe tokens.
+- Only routes that are not prerendered (/admin, /unsubscribe) are loaded with React.lazy; prerendered routes stay eager so hydration matches the static HTML.
+- The hero film mounts only after window load and never with Save-Data or reduced motion (src/lib/hero-video.ts); the still is the LCP image, preloaded from the home page head.
+- Photos are served as sized WebP asset pointers with width/height; hero-header.png stays in src/assets as the source and fallback, and replacing a rendition means uploading a new pointer, not deleting one the published site still uses.
+- Web fonts load from a preconnect plus stylesheet link in index.html, never from a CSS @import, so they do not block behind the stylesheet.
+- Article structured data comes from buildArticleSchema in src/lib/schema.ts, which references the business @id as author and publisher.

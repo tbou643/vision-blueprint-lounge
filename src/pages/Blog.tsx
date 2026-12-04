@@ -17,7 +17,7 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Insights - NullPunkt Solar Blog"
+        title="Calgary Solar Blog - Incentives and Engineering | NullPunkt"
         description="Engineering notes and field perspectives on integrated solar, battery storage, HEMS and Alberta-specific energy economics from the NullPunkt team."
         path="/blog"
       />
@@ -29,11 +29,11 @@ const Blog = () => {
           <div className="max-w-7xl mx-auto">
             <div className="mb-12">
               <h1 className="text-6xl md:text-8xl font-light text-architectural mb-8">
-                INSIGHTS
+                Calgary solar insights
               </h1>
               <p className="text-xl text-muted-foreground max-w-3xl">
-                Exploring the intersection of architecture, design, and human experience 
-                through thoughtful analysis and contemporary perspectives.
+                Engineering notes and field perspectives on rooftop solar, battery storage and
+                energy management - written for Calgary and Alberta homeowners.
               </p>
             </div>
           </div>
@@ -73,13 +73,17 @@ const Blog = () => {
         <div className="container mx-auto px-6">
           <div className="max-w-7xl mx-auto">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16">
-              {filteredPosts.map((post) => (
+              {filteredPosts.map((post, index) => (
                 <article key={post.id} className="group">
                   <Link to={`/blog/${post.id}`} className="block">
                     <div className="relative overflow-hidden mb-6">
                       <img 
                         src={post.image} 
                         alt={post.title}
+                        width={1024}
+                        height={1024}
+                        loading={index < 3 ? "eager" : "lazy"}
+                        decoding="async"
                         className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -123,26 +127,23 @@ const Blog = () => {
         </div>
       </section>
 
-      {/* Newsletter Section */}
-      <section className="py-32 bg-muted">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-6xl font-light text-architectural mb-8">
-              Stay Informed
-            </h2>
-            <p className="text-xl text-muted-foreground mb-12">
-              Subscribe to our newsletter for the latest insights on architecture and design
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
-              <input 
-                type="email" 
-                placeholder="Enter your email"
-                className="flex-1 px-6 py-4 bg-background border border-border text-foreground placeholder:text-muted-foreground"
-              />
-              <button className="px-8 py-4 bg-foreground text-background hover:bg-muted-foreground transition-colors duration-300">
-                SUBSCRIBE
-              </button>
-            </div>
+      {/* Call to action */}
+      <section className="py-24 bg-card border-t border-border">
+        <div className="container mx-auto px-6 text-center">
+          <h2 className="text-4xl md:text-5xl font-light text-architectural mb-6">
+            Questions about solar for your home?
+          </h2>
+          <p className="text-muted-foreground mb-10 max-w-xl mx-auto">
+            Request a free consultation or explore an illustrative system size.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link to="/contact" className="btn-lime">
+              Request a free consultation
+              <span aria-hidden>→</span>
+            </Link>
+            <Link to="/calculator" className="btn-ghost">
+              Explore your system size
+            </Link>
           </div>
         </div>
       </section>

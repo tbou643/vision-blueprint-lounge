@@ -84,7 +84,7 @@ const Portfolio = () => {
             {milestones.map((m) => (
               <div key={m.label} className="bg-card p-8">
                 <p className="text-minimal text-lime mb-3">{m.label}</p>
-                <h4 className="text-lg font-semibold mb-3">{m.title}</h4>
+                <h3 className="text-lg font-semibold mb-3">{m.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{m.body}</p>
               </div>
             ))}

@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { trackEvent } from "@/lib/analytics";
 import guidePdf from "@/assets/calgary-solar-guide-2026.pdf.asset.json";
-import guideCover from "@/assets/calgary-solar-guide-cover.jpg.asset.json";
-import guidePage5 from "@/assets/calgary-solar-guide-page5.jpg.asset.json";
-import guidePage7 from "@/assets/calgary-solar-guide-page7.jpg.asset.json";
+import guideCover from "@/assets/calgary-solar-guide-cover-1440.webp.asset.json";
+import guideCoverSmall from "@/assets/calgary-solar-guide-cover-720.webp.asset.json";
+import guidePage5 from "@/assets/calgary-solar-guide-page5-720.webp.asset.json";
+import guidePage7 from "@/assets/calgary-solar-guide-page7-720.webp.asset.json";
 
 const highlights = [
   "Which federal rebates ended (Greener Homes Grant & Loan) and why old blog posts still list them",
@@ -23,26 +24,37 @@ const CalgarySolarGuide = () => {
             <div className="relative rounded-2xl overflow-hidden card-raised">
               <img
                 src={guideCover.url}
+                srcSet={`${guideCoverSmall.url} 720w, ${guideCover.url} 1440w`}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                width={1440}
+                height={810}
                 alt="Cover of the NullPunkt Solar homeowner's guide to Calgary solar rebates, CEIP financing and Alberta export rates in 2026"
                 className="w-full h-auto block"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="grid grid-cols-2 gap-4 mt-4">
               <div className="rounded-xl overflow-hidden border border-border/60">
                 <img
                   src={guidePage5.url}
-                  alt="CEIP Calgary financing details - $50,000 at $0 down over 20 years"
+                  alt="Page from the July 2026 guide explaining Calgary CEIP property-assessed financing (historical figures)"
+                  width={720}
+                  height={405}
                   className="w-full h-auto block"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="rounded-xl overflow-hidden border border-border/60">
                 <img
                   src={guidePage7.url}
-                  alt="Alberta Solar Club 35 cent per kWh export rate breakdown"
+                  alt="Page from the July 2026 guide on Alberta Solar Club retailer rates (historical figures)"
+                  width={720}
+                  height={405}
                   className="w-full h-auto block"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>

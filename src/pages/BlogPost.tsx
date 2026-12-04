@@ -5,6 +5,7 @@ import Navigation from "@/components/Navigation";
 import SiteFooter from "@/components/SiteFooter";
 import SEO from "@/components/SEO";
 import { blogPosts } from "@/data/blogPosts";
+import { buildArticleSchema } from "@/lib/schema";
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();
@@ -40,16 +41,7 @@ const BlogPost = () => {
     );
   }
 
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.excerpt,
-    author: { "@type": "Person", name: post.author },
-    datePublished: post.date,
-    image: post.image,
-    mainEntityOfPage: `https://nullpunkt.ca/blog/${post.id}`,
-  };
+  const articleJsonLd = buildArticleSchema(post);
 
   return (
     <div className="min-h-screen bg-background">
@@ -98,6 +90,9 @@ const BlogPost = () => {
               <img 
                 src={post.image} 
                 alt={post.title}
+                width={1024}
+                height={1024}
+                decoding="async"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
             </div>
@@ -122,7 +117,6 @@ const BlogPost = () => {
             {/* Author Info */}
             <div className="mt-16 pt-8 border-t border-border">
               <div className="flex items-center space-x-4">
-                <div className="w-16 h-16 bg-muted rounded-full"></div>
                 <div>
                   <h3 className="text-lg font-medium text-foreground">{post.author}</h3>
                   <p className="text-muted-foreground">Solar engineering notes from NullPunkt Solar</p>
@@ -143,6 +137,10 @@ const BlogPost = () => {
                         <img 
                           src={relatedPost.image} 
                           alt={relatedPost.title}
+                          width={1024}
+                          height={1024}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                       </div>

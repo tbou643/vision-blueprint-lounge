@@ -41,3 +41,19 @@ test("visible address and llms.txt use the official address", () => {
   assert.ok(llms.includes("2005 10 Ave SW, Calgary, AB T3C 0K4, Canada"));
   assert.ok(!llms.includes("10th Avenue"));
 });
+
+test("article schema names the business as author and publisher with an absolute image", async () => {
+  const { buildArticleSchema } = await import("./schema");
+  const base = { id: "post", title: "T", excerpt: "E", date: "2026-11-04", image: "/assets/pic-abc.jpg" };
+  const article = buildArticleSchema(base);
+  assert.equal(article.image, "https://nullpunkt.ca/assets/pic-abc.jpg");
+  assert.deepEqual(article.author, {
+    "@type": "Organization",
+    "@id": "https://nullpunkt.ca/#organization",
+    name: "NullPunkt Solar Inc.",
+  });
+  assert.deepEqual(article.publisher, article.author);
+  assert.equal(article.inLanguage, "en-CA");
+  assert.equal(article.dateModified, "2026-11-04");
+  assert.equal(buildArticleSchema({ ...base, updated: "2026-12-01" }).dateModified, "2026-12-01");
+});

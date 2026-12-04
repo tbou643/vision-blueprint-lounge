@@ -1,5 +1,6 @@
-import founderImage from "@/assets/tim-brunkel.asset.json";
-import headquartersImage from "@/assets/NullPunkt_Headquarter.png.asset.json";
+import founderImage from "@/assets/tim-brunkel-192.webp.asset.json";
+import headquartersImage from "@/assets/nullpunkt-headquarter-1475.webp.asset.json";
+import headquartersImageSmall from "@/assets/nullpunkt-headquarter-800.webp.asset.json";
 
 const About = () => {
   return (
@@ -39,7 +40,9 @@ const About = () => {
               </p>
               <figure className="mt-8">
                 <img
-                  src={new URL(headquartersImage.url, "https://nullpunkt.ca").href}
+                  src={headquartersImage.url}
+                  srcSet={`${headquartersImageSmall.url} 800w, ${headquartersImage.url} 1475w`}
+                  sizes="(min-width: 1024px) 640px, 100vw"
                   alt="NullPunkt Solar headquarters exterior in Calgary"
                   width={1475}
                   height={768}
@@ -73,7 +76,7 @@ const About = () => {
                   <div key={row.title} className="flex gap-6 p-6 rounded-xl border border-border bg-background/40">
                     <div className="mt-2 w-2 h-2 rounded-full bg-lime shadow-lime flex-shrink-0" />
                     <div>
-                      <h4 className="text-lg font-semibold mb-2">{row.title}</h4>
+                      <h3 className="text-lg font-semibold mb-2">{row.title}</h3>
                       <p className="text-muted-foreground leading-relaxed">{row.body}</p>
                     </div>
                   </div>
@@ -95,6 +98,9 @@ const About = () => {
                 <img
                   src={founderImage.url}
                   alt="Tim Brunkel, Founder & CEO of NullPunkt Solar Inc."
+                  width={192}
+                  height={192}
+                  decoding="async"
                   className="w-full h-full object-cover opacity-80 saturate-75"
                   loading="lazy"
                 />

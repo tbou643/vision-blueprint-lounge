@@ -69,7 +69,7 @@ const Work = () => {
       <section className="pb-24">
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto">
-            <p className="text-minimal text-lime mb-10">Launch roadmap</p>
+            <h2 className="text-minimal text-lime mb-10">Launch roadmap</h2>
             <div className="space-y-px bg-border rounded-2xl overflow-hidden">
               {milestones.map((m) => (
                 <div key={m.label} className="bg-background p-10 md:p-12 grid md:grid-cols-12 gap-6 items-start">
